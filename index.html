@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda la cita de tu mascota – Clínica Veterinaria Patitas</title>
+<meta name="description" content="Agenda en línea la cita de tu perro o gato en la Clínica Veterinaria Patitas, Cali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14302f;
+    --ink-soft: #4a6361;
+    --teal: #0e5a56;
+    --teal-dark: #0a3f3c;
+    --mint: #e3efeb;
+    --paper: #f6f9f8;
+    --white: #ffffff;
+    --tag: #f4b63f;
+    --line: #c3d6d1;
+    --alarm: #a82a22;
+    --alarm-bg: #fdeceb;
+    --ok: #17673a;
+    --radius: 10px;
+    --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  /* Cabecera */
+  .masthead { background: var(--teal); color: #fff; }
+  .masthead-inner {
+    max-width: 720px; margin: 0 auto; padding: 1rem 1.25rem;
+    display: flex; align-items: center; gap: .85rem;
+  }
+  .masthead svg { width: 40px; height: 36px; fill: var(--tag); flex: none; }
+  .brand { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.1; }
+  .brand small { display: block; font-family: var(--body); font-weight: 400; font-size: .9rem; opacity: .85; }
+  .masthead a.call {
+    margin-left: auto; color: var(--ink); background: var(--tag); text-decoration: none;
+    font-weight: 700; padding: .5rem .9rem; border-radius: 999px; font-size: .95rem; white-space: nowrap;
+  }
+
+  main { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 {
+    font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 6vw, 2.9rem);
+    line-height: 1.05; margin: 0 0 .6rem; letter-spacing: -0.01em;
+  }
+  .lead { margin: 0 0 2rem; color: var(--ink-soft); max-width: 52ch; }
+
+  /* Formulario */
+  fieldset { border: 0; border-top: 2px solid var(--line); margin: 0 0 2rem; padding: 1.1rem 0 0; min-width: 0; }
+  legend { font-family: var(--display); font-weight: 700; font-size: 1.3rem; padding: 0 .6rem 0 0; margin-left: 0; }
+  .hint { margin: -.2rem 0 1rem; color: var(--ink-soft); font-size: .95rem; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 600px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+  .field { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+  label, .label { font-weight: 700; font-size: .98rem; }
+  .opt { font-weight: 400; color: var(--ink-soft); }
+  input[type=text], input[type=tel], input[type=date], select, textarea {
+    width: 100%; font: inherit; color: inherit; background: var(--white);
+    border: 1.5px solid #8fb0a9; border-radius: var(--radius); padding: .75rem .85rem; min-height: 48px;
+  }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible,
+  button:focus-visible, a:focus-visible, .chip input:focus-visible + span {
+    outline: 3px solid #1b7f79; outline-offset: 2px;
+  }
+  [aria-invalid="true"] { border-color: var(--alarm); background: #fffafa; }
+  .err { color: var(--alarm); font-size: .93rem; font-weight: 700; margin: 0; min-height: 0; }
+  .err:empty { display: none; }
+
+  /* Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center; min-height: 46px; padding: .45rem 1rem;
+    border: 1.5px solid #8fb0a9; border-radius: 999px; background: var(--white); font-weight: 700;
+  }
+  .chip input:checked + span { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .chip input:hover + span { border-color: var(--teal); }
+  .slots-note { color: var(--ink-soft); margin: 0; }
+  .slots-note button {
+    font: inherit; color: var(--teal); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; font-weight: 700;
+  }
+
+  /* Alertas */
+  .banner { border-radius: var(--radius); padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+  .banner.alarm { background: var(--alarm-bg); border: 2px solid var(--alarm); color: #5e130e; }
+  .banner.alarm strong { display: block; font-family: var(--display); font-size: 1.15rem; margin-bottom: .15rem; }
+  .banner.alarm a { color: #5e130e; font-weight: 700; }
+  .banner.error { background: var(--alarm-bg); border-left: 6px solid var(--alarm); color: #5e130e; }
+  .banner.error ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  [hidden] { display: none !important; }
+
+  .consent { display: flex; gap: .7rem; align-items: flex-start; margin-bottom: 1.5rem; }
+  .consent input { width: 22px; height: 22px; margin-top: .15rem; flex: none; accent-color: var(--teal); }
+  .consent label { font-weight: 400; font-size: .96rem; }
+
+  .btn {
+    font: inherit; font-weight: 700; font-size: 1.1rem; cursor: pointer; border-radius: var(--radius);
+    padding: .9rem 1.5rem; min-height: 52px; border: 2px solid var(--teal);
+    background: var(--teal); color: #fff; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+  .btn[disabled] { opacity: .65; cursor: progress; }
+  .btn.ghost { background: transparent; color: var(--teal); }
+  .btn.ghost:hover { background: var(--mint); }
+  .btn.send { width: 100%; }
+  @media (min-width: 600px) { .btn.send { width: auto; min-width: 260px; } }
+  .fine { color: var(--ink-soft); font-size: .88rem; margin-top: 1.25rem; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  /* Resultado: la placa de identificación */
+  .result h2 { font-family: var(--display); font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.1; margin: 0 0 .5rem; }
+  .tag {
+    position: relative; margin: 1.5rem 0; padding: 1.5rem 1.5rem 1.5rem 4.2rem;
+    background: var(--tag); color: var(--ink); border-radius: 18px 60px 60px 18px;
+    box-shadow: 0 2px 0 rgba(20, 48, 47, .25);
+  }
+  .tag::before {
+    content: ""; position: absolute; left: 1.35rem; top: 50%; width: 1.5rem; height: 1.5rem; margin-top: -.75rem;
+    border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 3px rgba(20, 48, 47, .35);
+  }
+  .tag .num { font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 5.5vw, 2rem); letter-spacing: .02em; word-break: break-all; }
+  .tag dl { margin: .8rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .15rem 1rem; }
+  .tag dt { font-weight: 400; }
+  .tag dd { margin: 0; font-weight: 700; }
+  .next { background: var(--mint); border-radius: var(--radius); padding: 1rem 1.1rem; margin-bottom: 1.5rem; }
+  .next p { margin: 0 0 .8rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .result.urgent h2 { color: var(--alarm); }
+  .result.urgent .btn.call { background: var(--alarm); border-color: var(--alarm); font-size: 1.3rem; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <svg viewBox="0 0 56 48" aria-hidden="true">
+      <ellipse cx="10" cy="22" rx="5" ry="6.5"/><ellipse cx="21" cy="11" rx="5" ry="6.5"/>
+      <ellipse cx="35" cy="11" rx="5" ry="6.5"/><ellipse cx="46" cy="22" rx="5" ry="6.5"/>
+      <path d="M28 24c-8 0-15 8-15 15 0 5 4 7 8 6 3-1 5-2 7-2s4 1 7 2c4 1 8-1 8-6 0-7-7-15-15-15z"/>
+    </svg>
+    <div class="brand">Patitas<small>Clínica veterinaria en Cali</small></div>
+    <a class="call" id="callTop" href="#">Llamar</a>
+  </div>
+</header>
+
+<main>
+  <div id="vista-form">
+    <h1>Agenda la cita de tu mascota</h1>
+    <p class="lead">Atendemos de lunes a sábado, de 8:00 a. m. a 6:00 p. m. Cada cita dura 30 minutos y te confirmamos al instante.</p>
+
+    <div class="banner alarm" id="urgBanner" role="alert" hidden>
+      <strong>Esto puede ser una urgencia</strong>
+      Llama ahora a la clínica al <a id="urgTel" href="#"></a>. Una urgencia no se agenda por este formulario.
+    </div>
+
+    <div class="banner error" id="resumen" role="alert" tabindex="-1" hidden></div>
+
+    <form id="cita" novalidate>
+      <fieldset>
+        <legend>Tus datos</legend>
+        <div class="grid two">
+          <div class="field">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" maxlength="80" required>
+            <p class="err" id="err-nombre"></p>
+          </div>
+          <div class="field">
+            <label for="documento">Documento de identidad</label>
+            <input type="text" id="documento" name="documento" inputmode="numeric" maxlength="14" autocomplete="off" required>
+            <p class="err" id="err-documento"></p>
+          </div>
+          <div class="field">
+            <label for="telefono">Celular</label>
+            <input type="tel" id="telefono" name="telefono" inputmode="tel" autocomplete="tel-national" maxlength="14" placeholder="3001234567" required>
+            <p class="err" id="err-telefono"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tu mascota</legend>
+        <div class="grid two">
+          <div class="field">
+            <label for="mascota">Nombre de la mascota</label>
+            <input type="text" id="mascota" name="mascota" maxlength="40" autocomplete="off" required>
+            <p class="err" id="err-mascota"></p>
+          </div>
+          <div class="field">
+            <label for="raza">Raza <span class="opt">(opcional)</span></label>
+            <input type="text" id="raza" name="raza" maxlength="40" autocomplete="off">
+            <p class="err" id="err-raza"></p>
+          </div>
+        </div>
+        <div class="field" style="margin-top:1rem">
+          <span class="label" id="lbl-especie">Especie</span>
+          <div class="chips" role="radiogroup" aria-labelledby="lbl-especie">
+            <label class="chip"><input type="radio" name="especie" value="perro"><span>Perro</span></label>
+            <label class="chip"><input type="radio" name="especie" value="gato"><span>Gato</span></label>
+            <label class="chip"><input type="radio" name="especie" value="otro"><span>Otra</span></label>
+          </div>
+          <p class="err" id="err-especie"></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Fecha y hora</legend>
+        <p class="hint">Elige un día y te mostramos los horarios libres.</p>
+        <div class="field" style="max-width:280px">
+          <label for="fecha">Día de la cita</label>
+          <input type="date" id="fecha" name="fecha" required>
+          <p class="err" id="err-fecha"></p>
+        </div>
+        <div class="field" style="margin-top:1rem">
+          <span class="label" id="lbl-hora">Horarios libres</span>
+          <div id="slots" class="chips" role="radiogroup" aria-labelledby="lbl-hora" aria-live="polite"></div>
+          <p class="slots-note" id="slotsNote">Primero elige un día.</p>
+          <p class="err" id="err-hora"></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Motivo de la visita</legend>
+        <div class="field">
+          <label for="motivo">¿Para qué es la cita?</label>
+          <select id="motivo" name="motivo" required>
+            <option value="">Selecciona una opción</option>
+            <option>Consulta general</option>
+            <option>Vacunación</option>
+            <option>Control o seguimiento</option>
+            <option>Desparasitación</option>
+            <option>Preparación para cirugía</option>
+            <option>Otro motivo</option>
+          </select>
+          <p class="err" id="err-motivo"></p>
+        </div>
+        <div class="field" style="margin-top:1rem">
+          <label for="detalle">Cuéntanos qué pasa <span class="opt">(opcional)</span></label>
+          <textarea id="detalle" name="detalle" maxlength="500"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true">
+        <label>No llenar este campo <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="consent">
+        <input type="checkbox" id="consentimiento" name="consentimiento">
+        <label for="consentimiento">Autorizo a la Clínica Veterinaria Patitas a usar mis datos para gestionar esta cita y enviarme recordatorios (Ley 1581 de 2012).</label>
+      </div>
+      <p class="err" id="err-consentimiento" style="margin:-1rem 0 1rem"></p>
+
+      <button class="btn send" type="submit" id="btnEnviar">Confirmar mi cita</button>
+      <p class="fine">Este formulario no entrega diagnósticos ni recomienda medicamentos. Si tu mascota está en peligro, llama a la clínica.</p>
+    </form>
+  </div>
+
+  <div id="vista-resultado" class="result" hidden></div>
+</main>
+
+<script>
+(() => {
+  // ============ CONFIGURACIÓN (cámbiala antes de desplegar) ============
+  const CONFIG = {
+    // En Netlify: "/api" (la función netlify/functions/proxy.js reenvía a n8n usando la variable N8N_WEBHOOK_BASE).
+    // Sin proxy (pruebas locales directas): URL pública de n8n + /webhook, sin barra final.
+    WEBHOOK_BASE: "/api",
+    // Usuario del bot de Telegram, sin @
+    BOT_USERNAME: "TU_BOT_username",
+    // Teléfono de la clínica para urgencias
+    TEL_CLINICA: "602 000 0000"
+  };
+  // =====================================================================
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const form = $("#cita");
+  const telHref = "tel:" + CONFIG.TEL_CLINICA.replace(/\D/g, "");
+  $("#callTop").href = telHref;
+  $("#urgTel").href = telHref;
+  $("#urgTel").textContent = CONFIG.TEL_CLINICA;
+
+  // ---- Fechas: hoy → +60 días
+  const pad = n => String(n).padStart(2, "0");
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const hoy = new Date();
+  const max = new Date(); max.setDate(max.getDate() + 60);
+  const fechaEl = $("#fecha");
+  fechaEl.min = iso(hoy);
+  fechaEl.max = iso(max);
+
+  const fmtHora = h => {
+    const [H, M] = h.split(":").map(Number);
+    return `${H % 12 || 12}:${pad(M)} ${H >= 12 ? "p. m." : "a. m."}`;
+  };
+  const fmtFecha = f => {
+    const s = new Date(f + "T12:00:00").toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" });
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  };
+
+  // ---- Detección temprana de urgencias (el servidor la repite)
+  const URG = /convuls|epilep|envenen|veneno|intoxic|raticida|sangr|hemorrag|no respira|dificultad.{0,12}respir|ahog|atropell|desmay|inconscien|paralis|fractur|quemadur|golpe fuerte|no puede orinar/;
+  const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const checkUrg = () => {
+    const txt = norm(form.motivo.value + " " + form.detalle.value);
+    $("#urgBanner").hidden = !URG.test(txt);
+  };
+  form.detalle.addEventListener("input", checkUrg);
+  form.motivo.addEventListener("change", checkUrg);
+
+  // ---- Horarios libres
+  const slotsEl = $("#slots"), slotsNote = $("#slotsNote");
+  const setNote = (html) => { slotsNote.innerHTML = html || ""; slotsNote.hidden = !html; };
+
+  async function cargarHorarios() {
+    const f = fechaEl.value;
+    slotsEl.innerHTML = "";
+    $("#err-hora").textContent = "";
+    if (!f) { setNote("Primero elige un día."); return; }
+    const err = errorFecha(f);
+    if (err) { setNote(""); $("#err-fecha").textContent = err; return; }
+    $("#err-fecha").textContent = "";
+    setNote("Buscando horarios libres…");
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 15000);
+      const res = await fetch(`${CONFIG.WEBHOOK_BASE}/disponibilidad?fecha=${encodeURIComponent(f)}`, { signal: ctrl.signal });
+      clearTimeout(t);
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.mensaje || "Respuesta no válida");
+      if (fechaEl.value !== f) return; // el usuario cambió de día mientras cargaba
+      if (!data.libres.length) { setNote("Ese día ya no tiene horarios libres. Prueba con otro día."); return; }
+      setNote("");
+      data.libres.forEach(h => {
+        const l = document.createElement("label"); l.className = "chip";
+        const i = document.createElement("input"); i.type = "radio"; i.name = "hora"; i.value = h;
+        const s = document.createElement("span"); s.textContent = fmtHora(h);
+        l.append(i, s); slotsEl.append(l);
+      });
+    } catch (e) {
+      setNote('No pudimos consultar los horarios. Revisa tu conexión. <button type="button" id="reintentar">Intentar de nuevo</button>');
+      $("#reintentar").addEventListener("click", cargarHorarios);
+    }
+  }
+  fechaEl.addEventListener("change", cargarHorarios);
+
+  function errorFecha(f) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) return "Elige un día válido.";
+    if (f < iso(hoy)) return "El día no puede estar en el pasado.";
+    if (f > iso(max)) return "Solo agendamos con máximo 60 días de anticipación.";
+    if (new Date(f + "T12:00:00").getDay() === 0) return "No atendemos los domingos. Elige de lunes a sábado.";
+    return "";
+  }
+
+  // ---- Validación en el navegador (el servidor valida de nuevo)
+  function validar() {
+    const v = n => (form.elements[n].value || "").trim();
+    const e = {};
+    if (!/^[\p{L}' .-]{3,80}$/u.test(v("nombre"))) e.nombre = "Escribe tu nombre completo (mínimo 3 letras).";
+    if (!/^\d{5,12}$/.test(v("documento").replace(/[.\s]/g, ""))) e.documento = "Usa entre 5 y 12 números, sin letras.";
+    if (!/^3\d{9}$/.test(v("telefono").replace(/[\s-]/g, ""))) e.telefono = "El celular tiene 10 dígitos y empieza por 3. Ejemplo: 3001234567.";
+    if (!/^[\p{L}\d' .-]{1,40}$/u.test(v("mascota"))) e.mascota = "Escribe el nombre de tu mascota.";
+    if (v("raza") && !/^[\p{L}\d' .-]{1,40}$/u.test(v("raza"))) e.raza = "La raza solo puede tener letras y números.";
+    if (!form.querySelector('[name="especie"]:checked')) e.especie = "Elige la especie de tu mascota.";
+    const ef = errorFecha(v("fecha")); if (ef) e.fecha = ef;
+    if (!form.querySelector('[name="hora"]:checked')) e.hora = ef ? "" : "Elige un horario libre.";
+    if (!v("motivo")) e.motivo = "Elige el motivo de la visita.";
+    if (!form.consentimiento.checked) e.consentimiento = "Debes autorizar el uso de tus datos para poder agendar.";
+    return e;
+  }
+
+  function pintarErrores(e) {
+    form.querySelectorAll(".err").forEach(p => p.textContent = "");
+    form.querySelectorAll("[aria-invalid]").forEach(i => i.removeAttribute("aria-invalid"));
+    Object.entries(e).forEach(([k, m]) => {
+      const p = $("#err-" + k); if (p) p.textContent = m;
+      const inp = form.querySelector(`[name="${k}"]`);
+      if (inp && inp.type !== "radio" && inp.type !== "checkbox") inp.setAttribute("aria-invalid", "true");
+    });
+    const first = Object.keys(e).find(k => e[k]);
+    if (first) form.querySelector(`[name="${first}"]`)?.focus();
+  }
+
+  const resumen = $("#resumen");
+  function mostrarResumen(titulo, lista) {
+    resumen.innerHTML = "";
+    const b = document.createElement("strong"); b.textContent = titulo; resumen.append(b);
+    if (lista && lista.length) {
+      const ul = document.createElement("ul");
+      lista.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.append(li); });
+      resumen.append(ul);
+    }
+    resumen.hidden = false; resumen.focus({ preventScroll: false });
+  }
+
+  // ---- Envío
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    resumen.hidden = true;
+    const errs = validar();
+    pintarErrores(errs);
+    if (Object.keys(errs).some(k => errs[k])) { mostrarResumen("Revisa los campos marcados para continuar."); return; }
+
+    const btn = $("#btnEnviar");
+    btn.disabled = true; btn.textContent = "Reservando tu cita…";
+    const body = new URLSearchParams();
+    new FormData(form).forEach((val, k) => body.append(k, k === "consentimiento" ? "true" : val));
+
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 25000);
+      const res = await fetch(`${CONFIG.WEBHOOK_BASE}/cita-veterinaria`, { method: "POST", body, signal: ctrl.signal });
+      clearTimeout(t);
+      let data = {};
+      try { data = await res.json(); } catch (_) {}
+
+      if (data.ok && data.tipo === "cita") return vistaCita(data);
+      if (data.ok && data.tipo === "urgencia") return vistaUrgencia(data);
+      if (data.tipo === "horario_ocupado") {
+        mostrarResumen(data.mensaje || "Ese horario acaba de ser reservado. Elige otro.");
+        await cargarHorarios();
+      } else if (data.tipo === "validacion") {
+        mostrarResumen(data.mensaje || "Revisa los datos del formulario.", data.errores);
+      } else {
+        mostrarResumen(data.mensaje || `No pudimos registrar tu cita. Inténtalo de nuevo o llama al ${CONFIG.TEL_CLINICA}.`);
+      }
+    } catch (e) {
+      mostrarResumen(e.name === "AbortError"
+        ? "La clínica tardó demasiado en responder. Tu cita puede no haberse guardado: inténtalo de nuevo."
+        : `No pudimos conectar con la clínica. Revisa tu conexión o llama al ${CONFIG.TEL_CLINICA}.`);
+    } finally {
+      btn.disabled = false; btn.textContent = "Confirmar mi cita";
+    }
+  });
+
+  // ---- Vistas de resultado
+  const vista = $("#vista-resultado");
+  function mostrar(nodo) {
+    vista.className = "result"; vista.innerHTML = "";
+    vista.append(...nodo);
+    $("#vista-form").hidden = true; vista.hidden = false;
+    window.scrollTo({ top: 0 }); vista.setAttribute("tabindex", "-1"); vista.focus();
+  }
+  const el = (tag, props = {}, ...kids) => {
+    const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n;
+  };
+
+  function vistaCita(d) {
+    const dl = el("dl", {},
+      el("dt", {}, "Mascota"), el("dd", {}, d.mascota),
+      el("dt", {}, "Día"), el("dd", {}, fmtFecha(d.fecha)),
+      el("dt", {}, "Hora"), el("dd", {}, fmtHora(d.hora)));
+    const tag = el("div", { className: "tag" }, el("div", { className: "num" }, d.radicado), dl);
+    const tg = el("a", {
+      className: "btn", target: "_blank", rel: "noopener",
+      href: `https://t.me/${CONFIG.BOT_USERNAME}?start=${encodeURIComponent(d.radicado)}`
+    }, "Activar recordatorio en Telegram");
+    const next = el("div", { className: "next" },
+      el("p", {}, "Para recibir la confirmación y un aviso 24 horas antes, abre Telegram y pulsa Iniciar en el bot de la clínica."), tg);
+    const again = el("button", { className: "btn ghost", type: "button" }, "Agendar otra cita");
+    again.addEventListener("click", reiniciar);
+    mostrar([
+      el("h2", {}, "Tu cita quedó confirmada"),
+      el("p", { className: "lead" }, "Guarda este número de radicado. Lo necesitas si quieres cambiar o cancelar la cita."),
+      tag, next, el("div", { className: "actions" }, again),
+      el("p", { className: "fine" }, `Llega 10 minutos antes. Si no puedes asistir, avísanos al ${CONFIG.TEL_CLINICA} para liberar el horario.`)
+    ]);
+  }
+
+  function vistaUrgencia(d) {
+    const call = el("a", { className: "btn call", href: telHref }, `Llamar al ${CONFIG.TEL_CLINICA}`);
+    mostrar([
+      el("h2", {}, "Llama ahora a la clínica"),
+      el("p", { className: "lead" }, d.mensaje || "Lo que describes puede ser una urgencia. No agendamos una cita normal en este caso."),
+      el("div", { className: "actions" }, call),
+      el("p", { className: "fine" }, `Radicado de tu aviso: ${d.radicado}. Ya notificamos al equipo de la clínica.`)
+    ]);
+    vista.classList.add("urgent");
+  }
+
+  function reiniciar() {
+    form.reset(); slotsEl.innerHTML = ""; setNote("Primero elige un día.");
+    pintarErrores({}); resumen.hidden = true; $("#urgBanner").hidden = true;
+    vista.hidden = true; $("#vista-form").hidden = false; window.scrollTo({ top: 0 });
+  }
+
+})();
+</script>
+</body>
+</html>
