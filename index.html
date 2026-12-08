@@ -165,7 +165,8 @@
     border: 0; background: transparent; color: #fff; font-size: 1.5rem;
     cursor: pointer; line-height: 1;
   }
-  .vetassist-chat-frame { display: block; width: 100%; height: calc(100% - 48px); border: 0; }
+  #vetassistChatWidget { width: 100%; height: calc(100% - 48px); min-height: 0; overflow: hidden; }
+  #vetassistChatWidget .chat-layout { height: 100%; }
   @media (max-width: 480px) {
     .vetassist-chat-panel { right: .5rem; bottom: 5rem; width: calc(100vw - 1rem); height: min(75vh, 650px); }
     .vetassist-chat-launch { right: .75rem; bottom: .75rem; }
@@ -199,9 +200,7 @@
     <button class="vetassist-chat-close" id="vetassistChatClose" type="button"
             aria-label="Cerrar chat">×</button>
   </div>
-  <iframe class="vetassist-chat-frame"
-          src="https://klkn8n2026.app.n8n.cloud/webhook/2427af3e-f276-45a7-bafd-04592ae386e9/chat"
-          title="Chat de VetAssist" loading="lazy"></iframe>
+  <div id="vetassistChatWidget" aria-label="Conversación con VetAssist"></div>
 </section>
 
 <main>
@@ -561,6 +560,34 @@
   }
 
 })();
+</script>
+
+<!-- Widget oficial de n8n: conecta el agente VetAssist sin usar iframe -->
+<script type="module">
+  import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+  createChat({
+    webhookUrl: 'https://klkn8n2026.app.n8n.cloud/webhook/2427af3e-f276-45a7-bafd-04592ae386e9/chat',
+    target: '#vetassistChatWidget',
+    mode: 'fullscreen',
+    loadPreviousSession: true,
+    showWelcomeScreen: false,
+    defaultLanguage: 'en',
+    enableStreaming: true,
+    initialMessages: [
+      '¡Hola! Soy VetAssist, el asistente virtual de Veterinaria Patitas.',
+      '¿En qué puedo ayudarte?'
+    ],
+    i18n: {
+      en: {
+        title: 'VetAssist – Patitas',
+        subtitle: 'Asistente virtual de la clínica veterinaria',
+        footer: '',
+        getStarted: 'Nueva conversación',
+        inputPlaceholder: 'Escribe tu pregunta aquí...'
+      }
+    }
+  });
 </script>
 </body>
 </html>
