@@ -333,6 +333,9 @@
   // =====================================================================
 
 
+  // Selector general: debe declararse antes de utilizarlo.
+  const $ = (s, r = document) => r.querySelector(s);
+
   // ---- Chat web de VetAssist (workflow Chat web publicado en n8n)
   const chatOpen = $("#vetassistChatOpen");
   const chatPanel = $("#vetassistChatPanel");
@@ -347,7 +350,6 @@
     chatOpen.focus();
   });
 
-  const $ = (s, r = document) => r.querySelector(s);
   const form = $("#cita");
   const telHref = "tel:" + CONFIG.TEL_CLINICA.replace(/\D/g, "");
   $("#callTop").href = telHref;
