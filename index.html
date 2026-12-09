@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
   :root {
     --ink: #14302f;
@@ -173,6 +174,93 @@
   }
 
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+
+  /* Estilos del chat VetAssist */
+  /* DISTRIBUCIÓN DEL CHAT */
+  #vetassistChatWidget .chat-layout {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  
+  #vetassistChatWidget .chat-header {
+    flex: 0 0 auto;
+  }
+  
+  /* HISTORIAL CON SCROLL INTERNO */
+  #vetassistChatWidget .chat-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #0e5a56 #e3efeb;
+  }
+  
+  #vetassistChatWidget .chat-messages-list {
+    min-height: min-content;
+  }
+  
+  #vetassistChatWidget .chat-body::-webkit-scrollbar {
+    width: 7px;
+  }
+  
+  #vetassistChatWidget .chat-body::-webkit-scrollbar-thumb {
+    background: #0e5a56;
+    border-radius: 10px;
+  }
+  
+  #vetassistChatWidget .chat-body::-webkit-scrollbar-track {
+    background: #e3efeb;
+  }
+  
+  #vetassistChatWidget .chat-footer {
+    flex: 0 0 auto;
+  }
+  
+  /* INDICADOR DE ESCRITURA */
+  #vetassistChatWidget .vetassist-typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+    margin: 12px 16px;
+    padding: 12px 16px;
+    background: #e3efeb;
+    border-radius: 15px;
+  }
+  
+  #vetassistChatWidget .vetassist-typing-indicator span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #0e5a56;
+    animation: vetassistTyping 1.2s infinite ease-in-out;
+  }
+  
+  #vetassistChatWidget .vetassist-typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  
+  #vetassistChatWidget .vetassist-typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+  
+  @keyframes vetassistTyping {
+    0%, 60%, 100% {
+      opacity: 0.3;
+      transform: translateY(0);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(-5px);
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -565,6 +653,92 @@
 <!-- Widget oficial de n8n: conecta el agente VetAssist sin usar iframe -->
 <script type="module">
   import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+/* INDICADOR DE ESCRITURA VETASSIST */
+const vetassistOriginalFetch = window.fetch.bind(window);
+
+let vetassistTypingIndicator = null;
+
+function vetassistShowTyping() {
+  const chatBody = document.querySelector(
+    '#vetassistChatWidget .chat-body'
+  );
+
+  if (!chatBody || vetassistTypingIndicator) return;
+
+  const indicator = document.createElement('div');
+
+  indicator.className = 'vetassist-typing-indicator';
+  indicator.setAttribute('role', 'status');
+  indicator.setAttribute(
+    'aria-label',
+    'VetAssist está escribiendo'
+  );
+
+  indicator.innerHTML = `
+    <span></span>
+    <span></span>
+    <span></span>
+  `;
+
+  chatBody.appendChild(indicator);
+  vetassistTypingIndicator = indicator;
+
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function vetassistHideTyping() {
+  if (vetassistTypingIndicator) {
+    vetassistTypingIndicator.remove();
+    vetassistTypingIndicator = null;
+  }
+}
+
+/* DETECTAR CUANDO EL USUARIO ENVÍA UN MENSAJE */
+window.fetch = async function(input, init) {
+  const url = typeof input === 'string'
+    ? input
+    : input.url;
+
+  const method = (
+    init?.method ||
+    (input instanceof Request ? input.method : 'GET')
+  ).toUpperCase();
+
+  const body = init?.body;
+
+  const isVetAssistMessage =
+    url.includes(
+      '/webhook/a6c2c6f8-59ec-41e1-80ca-1b9964da3425/chat'
+    ) &&
+    method === 'POST' &&
+    typeof body === 'string' &&
+    /"action"\s*:\s*"sendMessage"/.test(body);
+
+  if (!isVetAssistMessage) {
+    return vetassistOriginalFetch(input, init);
+  }
+
+  vetassistShowTyping();
+
+  try {
+    const response = await vetassistOriginalFetch(input, init);
+
+    if (response.body) {
+      void response.clone()
+        .arrayBuffer()
+        .finally(vetassistHideTyping);
+    } else {
+      vetassistHideTyping();
+    }
+
+    return response;
+
+  } catch (error) {
+    vetassistHideTyping();
+    throw error;
+  }
+};
 
   createChat({
     webhookUrl: 'https://klkn8n2026.app.n8n.cloud/webhook/a6c2c6f8-59ec-41e1-80ca-1b9964da3425/chat',
