@@ -145,6 +145,96 @@
   .result.urgent .btn.call { background: var(--alarm); border-color: var(--alarm); font-size: 1.3rem; }
 
 
+  /* Pestañas */
+  .tabs {
+    display: flex; gap: .35rem; padding: .3rem; margin: 0 0 2rem;
+    background: var(--mint); border-radius: 999px;
+  }
+  .tab {
+    flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 46px; padding: .5rem 1rem; border: 0; border-radius: 999px;
+    background: transparent; color: var(--teal); font: inherit; font-weight: 700; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .tab:hover:not([aria-selected="true"]) { background: rgba(14, 90, 86, .1); }
+  .tab[aria-selected="true"] { background: var(--teal); color: #fff; box-shadow: 0 2px 0 rgba(20, 48, 47, .25); }
+  .tab .badge {
+    min-width: 1.4rem; height: 1.4rem; padding: 0 .4rem; border-radius: 999px;
+    background: var(--tag); color: var(--ink); font-size: .8rem; line-height: 1.4rem; text-align: center;
+  }
+  [role="tabpanel"]:focus { outline: none; }
+
+  /* Mis citas */
+  .consulta { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; }
+  .consulta .btn { margin-top: 1.25rem; }
+  .consulta .fine { margin-bottom: 0; }
+  .btn.sm { min-height: 42px; padding: .5rem 1rem; font-size: .98rem; }
+
+  .mc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+  .mc-head h2 { font-family: var(--display); font-size: clamp(1.5rem, 4.5vw, 1.9rem); line-height: 1.1; margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-bottom: 1.25rem; }
+  .stat { background: var(--mint); border-radius: 12px; padding: .7rem .9rem; display: flex; flex-direction: column; }
+  .stat b { font-family: var(--display); font-size: 1.7rem; line-height: 1.1; color: var(--teal-dark); }
+  .stat span { font-size: .88rem; color: var(--ink-soft); }
+  #mc-filtros { margin-bottom: 1.5rem; }
+  .mc-seccion { font-family: var(--display); font-size: 1.2rem; margin: 1.5rem 0 .75rem; }
+  .mc-seccion:first-child { margin-top: 0; }
+  .cards { display: grid; gap: .85rem; }
+
+  .cita-card {
+    position: relative; display: grid; grid-template-columns: auto 1fr; gap: 1rem;
+    background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+    padding: 1rem 1.1rem 1rem 1.35rem; overflow: hidden;
+    box-shadow: 0 1px 0 rgba(20, 48, 47, .08); transition: transform .15s, box-shadow .15s;
+  }
+  .cita-card:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(20, 48, 47, .1); }
+  .cita-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--stripe, var(--line)); }
+  .cita-fecha {
+    min-width: 68px; align-self: start; text-align: center; padding: .5rem .4rem;
+    background: var(--mint); border-radius: 12px; font-family: var(--display); line-height: 1.1;
+  }
+  .cita-fecha .sem { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); }
+  .cita-fecha .dia { display: block; font-size: 1.9rem; font-weight: 700; color: var(--teal-dark); }
+  .cita-fecha .mes { display: block; font-size: .8rem; text-transform: uppercase; color: var(--ink-soft); }
+  .cita-body { min-width: 0; }
+  .cita-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem; }
+  .cita-mascota { font-family: var(--display); font-size: 1.25rem; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+  .pill { font-size: .82rem; font-weight: 700; padding: .2rem .7rem; border-radius: 999px; white-space: nowrap; background: #ececec; color: #444; }
+  .cita-sub { margin: .1rem 0 .5rem; color: var(--ink-soft); font-size: .98rem; }
+  .cita-meta { margin: 0; font-size: .93rem; display: flex; flex-wrap: wrap; gap: .1rem .6rem; }
+  .cita-meta .rad { color: var(--ink-soft); }
+  .cita-proc { margin-top: .85rem; padding-top: .75rem; border-top: 1px dashed var(--line); }
+  .proc-title { margin: 0 0 .4rem; font-weight: 700; font-size: .95rem; }
+  .cita-proc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .cita-proc li { background: #e6f4ec; color: var(--ok); font-size: .9rem; font-weight: 700; padding: .25rem .7rem; border-radius: 999px; }
+  .cita-proc li::before { content: "\2713\00a0"; }
+  .proc-none { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+
+  .cita-card.e-pendiente { --stripe: var(--tag); }
+  .e-pendiente .pill { background: #fdf0cf; color: #5f4200; }
+  .cita-card.e-confirmada { --stripe: var(--teal); }
+  .e-confirmada .pill { background: var(--mint); color: var(--teal-dark); }
+  .cita-card.e-completada { --stripe: var(--ok); }
+  .e-completada .pill { background: #dff1e6; color: var(--ok); }
+  .cita-card.e-cancelada { --stripe: #9aa8a5; }
+  .e-cancelada .pill { background: #ececec; color: #444; }
+  .cita-card.e-no_asistio { --stripe: var(--alarm); }
+  .e-no_asistio .pill { background: var(--alarm-bg); color: #5e130e; }
+
+  .vacio { text-align: center; padding: 2rem 1rem; background: var(--white); border: 1.5px dashed var(--line); border-radius: 16px; }
+  .vacio p { margin: 0 0 1rem; color: var(--ink-soft); }
+  .skel {
+    height: 108px; border-radius: 16px; margin-bottom: .85rem;
+    background: linear-gradient(90deg, #e3efeb 25%, #f1f7f5 50%, #e3efeb 75%); background-size: 200% 100%;
+    animation: shimmer 1.2s infinite linear;
+  }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  @media (max-width: 420px) {
+    .cita-card { grid-template-columns: 1fr; }
+    .cita-fecha { display: flex; align-items: baseline; justify-content: center; gap: .5rem; }
+    .stat b { font-size: 1.4rem; }
+  }
+
   /* Chat flotante VetAssist */
   .vetassist-chat-launch {
     position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1000;
@@ -292,6 +382,12 @@
 </section>
 
 <main>
+  <div class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab" role="tab" id="tab-cita" aria-controls="panel-cita" aria-selected="true" type="button">Pedir cita</button>
+    <button class="tab" role="tab" id="tab-citas" aria-controls="panel-citas" aria-selected="false" tabindex="-1" type="button">Mis citas <span class="badge" id="tabBadge" hidden></span></button>
+  </div>
+
+  <section id="panel-cita" role="tabpanel" aria-labelledby="tab-cita" tabindex="-1">
   <div id="vista-form">
     <h1>Agenda la cita de tu mascota</h1>
     <p class="lead">Atendemos de lunes a sábado, de 8:00 a. m. a 6:00 p. m. Cada cita dura 30 minutos y te confirmamos al instante.</p>
@@ -403,6 +499,44 @@
   </div>
 
   <div id="vista-resultado" class="result" hidden></div>
+  </section>
+
+  <section id="panel-citas" role="tabpanel" aria-labelledby="tab-citas" tabindex="-1" hidden>
+    <h1>Mis citas</h1>
+    <p class="lead">Consulta las citas que has pedido, las que ya se realizaron y los procedimientos que le hicimos a tu mascota.</p>
+
+    <div class="banner error" id="mc-resumen" role="alert" tabindex="-1" hidden></div>
+
+    <form id="consulta" class="consulta" novalidate>
+      <div class="grid two">
+        <div class="field">
+          <label for="mc-documento">Documento de identidad</label>
+          <input type="text" id="mc-documento" name="documento" inputmode="numeric" maxlength="14" autocomplete="off" required>
+          <p class="err" id="err-mc-documento"></p>
+        </div>
+        <div class="field">
+          <label for="mc-telefono">Celular</label>
+          <input type="tel" id="mc-telefono" name="telefono" inputmode="tel" autocomplete="tel-national" maxlength="14" placeholder="3001234567" required>
+          <p class="err" id="err-mc-telefono"></p>
+        </div>
+      </div>
+      <button class="btn send" type="submit" id="btnConsultar">Ver mis citas</button>
+      <p class="fine">Usamos tu documento y celular solo para buscar tus citas. Escribe los mismos datos con los que las pediste.</p>
+    </form>
+
+    <div id="mc-resultados" hidden>
+      <div class="mc-head">
+        <h2 id="mc-saludo"></h2>
+        <div class="actions">
+          <button class="btn ghost sm" type="button" id="mc-actualizar">Actualizar</button>
+          <button class="btn ghost sm" type="button" id="mc-cambiar">Cambiar datos</button>
+        </div>
+      </div>
+      <div class="stats" id="mc-stats"></div>
+      <div class="chips" role="radiogroup" aria-label="Filtrar citas" id="mc-filtros"></div>
+      <div id="mc-lista" aria-live="polite"></div>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -415,7 +549,9 @@
     // Usuario del bot de Telegram, sin @
     BOT_USERNAME: "TU_BOT_username",
     // Teléfono de la clínica para urgencias
-    TEL_CLINICA: "602 000 0000"
+    TEL_CLINICA: "602 000 0000",
+    // true = muestra citas de ejemplo en "Mis citas" sin llamar a n8n (solo para probar el diseño)
+    DEMO_MIS_CITAS: true
   };
   // =====================================================================
 
@@ -609,6 +745,10 @@
   };
 
   function vistaCita(d) {
+    contacto = {
+      documento: form.documento.value.replace(/[.\s]/g, ""),
+      telefono: form.telefono.value.replace(/[\s-]/g, "")
+    };
     const dl = el("dl", {},
       el("dt", {}, "Mascota"), el("dd", {}, d.mascota),
       el("dt", {}, "Día"), el("dd", {}, fmtFecha(d.fecha)),
@@ -622,10 +762,15 @@
       el("p", {}, "Para recibir la confirmación y un aviso 24 horas antes, abre Telegram y pulsa Iniciar en el bot de la clínica."), tg);
     const again = el("button", { className: "btn ghost", type: "button" }, "Agendar otra cita");
     again.addEventListener("click", reiniciar);
+    const ver = el("button", { className: "btn ghost", type: "button" }, "Ver mis citas");
+    ver.addEventListener("click", () => {
+      activarTab("tab-citas");
+      if (contacto) consultar(contacto, { auto: true });
+    });
     mostrar([
       el("h2", {}, "Tu cita quedó confirmada"),
       el("p", { className: "lead" }, "Guarda este número de radicado. Lo necesitas si quieres cambiar o cancelar la cita."),
-      tag, next, el("div", { className: "actions" }, again),
+      tag, next, el("div", { className: "actions" }, ver, again),
       el("p", { className: "fine" }, `Llega 10 minutos antes. Si no puedes asistir, avísanos al ${CONFIG.TEL_CLINICA} para liberar el horario.`)
     ]);
   }
@@ -646,6 +791,223 @@
     pintarErrores({}); resumen.hidden = true; $("#urgBanner").hidden = true;
     vista.hidden = true; $("#vista-form").hidden = false; window.scrollTo({ top: 0 });
   }
+
+  // ============ MÓDULO "MIS CITAS" ============
+  const tabEls = [...document.querySelectorAll('[role="tab"]')];
+  const paneles = { "tab-cita": $("#panel-cita"), "tab-citas": $("#panel-citas") };
+  const consulta = $("#consulta"), mcRes = $("#mc-resultados"), mcResumen = $("#mc-resumen");
+  const mcDoc = $("#mc-documento"), mcTel = $("#mc-telefono");
+  let contacto = null;        // documento y celular con los que se agendó o consultó
+  let citasCache = [];
+  let filtroActual = "todas";
+
+  function activarTab(id, { foco = false, hash = true } = {}) {
+    tabEls.forEach(t => {
+      const on = t.id === id;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      paneles[t.id].hidden = !on;
+      if (on && foco) t.focus();
+    });
+    if (hash) history.replaceState(null, "", id === "tab-citas" ? "#mis-citas" : location.pathname + location.search);
+    if (id === "tab-citas") prepararMisCitas();
+    window.scrollTo({ top: 0 });
+  }
+  tabEls.forEach((t, i) => {
+    t.addEventListener("click", () => activarTab(t.id));
+    t.addEventListener("keydown", ev => {
+      const destino = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabEls.length - 1 }[ev.key];
+      if (destino === undefined) return;
+      ev.preventDefault();
+      activarTab(tabEls[(destino + tabEls.length) % tabEls.length].id, { foco: true });
+    });
+  });
+
+  // Si el usuario ya escribió sus datos en el formulario, los reutiliza
+  function prepararMisCitas() {
+    const d = form.documento.value.replace(/[.\s]/g, ""), t = form.telefono.value.replace(/[\s-]/g, "");
+    if (d && !mcDoc.value) mcDoc.value = d;
+    if (t && !mcTel.value) mcTel.value = t;
+  }
+
+  const ESTADOS = {
+    pendiente:  { txt: "Pendiente",  grupo: "proxima" },
+    confirmada: { txt: "Confirmada", grupo: "proxima" },
+    completada: { txt: "Realizada",  grupo: "realizada" },
+    cancelada:  { txt: "Cancelada",  grupo: "cancelada" },
+    no_asistio: { txt: "No asistió", grupo: "cancelada" }
+  };
+  const ALIAS = { agendada: "pendiente", atendida: "completada", realizada: "completada", tomada: "completada" };
+  const estadoDe = c => {
+    const k = norm(String(c.estado || "")).trim().replace(/[\s-]+/g, "_");
+    const e = ALIAS[k] || k;
+    return ESTADOS[e] ? e : "pendiente";
+  };
+  const listaProc = c => (Array.isArray(c.procedimientos) ? c.procedimientos : [])
+    .map(p => typeof p === "string" ? p : (p && p.nombre) || "").filter(Boolean);
+  const ESPECIES = { perro: "Perro", gato: "Gato" };
+
+  function tarjeta(c, e) {
+    const est = ESTADOS[e];
+    const f = new Date(c.fecha + "T12:00:00");
+    const ok = !isNaN(f);
+    const fmt = o => ok ? f.toLocaleDateString("es-CO", o).replace(".", "") : "";
+    const largo = ok ? fmt({ weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "Fecha por confirmar";
+    const bloque = el("div", { className: "cita-fecha" },
+      el("span", { className: "sem" }, fmt({ weekday: "short" })),
+      el("span", { className: "dia" }, ok ? String(f.getDate()) : "–"),
+      el("span", { className: "mes" }, ok ? `${fmt({ month: "short" })} ${f.getFullYear()}` : ""));
+    bloque.setAttribute("aria-hidden", "true");
+
+    const sub = [ESPECIES[norm(String(c.especie || ""))], c.motivo].filter(Boolean).join(" · ");
+    const meta = el("p", { className: "cita-meta" },
+      el("span", {}, `${largo.charAt(0).toUpperCase() + largo.slice(1)}${/^\d{1,2}:\d{2}/.test(c.hora || "") ? " · " + fmtHora(c.hora) : ""}`));
+    if (c.radicado) meta.append(el("span", { className: "rad" }, `Radicado ${c.radicado}`));
+
+    const body = el("div", { className: "cita-body" },
+      el("div", { className: "cita-top" },
+        el("h4", { className: "cita-mascota" }, c.mascota || "Mascota"),
+        el("span", { className: "pill" }, est.txt)),
+      el("p", { className: "cita-sub" }, sub), meta);
+
+    if (est.grupo === "realizada") {
+      const ps = listaProc(c);
+      const box = el("div", { className: "cita-proc" }, el("p", { className: "proc-title" }, "Procedimientos realizados"));
+      if (ps.length) box.append(el("ul", {}, ...ps.map(p => el("li", {}, p))));
+      else box.append(el("p", { className: "proc-none" }, "No hay procedimientos registrados para esta cita."));
+      body.append(box);
+    }
+    return el("article", { className: `cita-card e-${e}` }, bloque, body);
+  }
+
+  const FILTROS = [["todas", "Todas"], ["proximas", "Próximas"], ["realizadas", "Realizadas"], ["canceladas", "Canceladas"]];
+  const stat = (n, txt) => el("div", { className: "stat" }, el("b", {}, String(n)), el("span", {}, txt));
+
+  function pintarFiltrosYStats() {
+    const g = k => citasCache.filter(c => ESTADOS[estadoDe(c)].grupo === k).length;
+    const n = { todas: citasCache.length, proximas: g("proxima"), realizadas: g("realizada"), canceladas: g("cancelada") };
+    $("#mc-filtros").replaceChildren(...FILTROS.map(([v, txt]) => {
+      const i = el("input", { type: "radio", name: "filtro", value: v, checked: v === filtroActual });
+      i.addEventListener("change", () => { filtroActual = v; pintarMisCitas(); });
+      return el("label", { className: "chip" }, i, el("span", {}, `${txt} (${n[v]})`));
+    }));
+    const procs = citasCache.reduce((t, c) => t + listaProc(c).length, 0);
+    $("#mc-stats").replaceChildren(stat(n.proximas, "Próximas"), stat(n.realizadas, "Realizadas"), stat(procs, "Procedimientos"));
+    const badge = $("#tabBadge");
+    badge.textContent = String(n.proximas); badge.hidden = n.proximas === 0;
+  }
+
+  function pintarMisCitas() {
+    const lista = $("#mc-lista");
+    const items = citasCache.map(c => ({ c, e: estadoDe(c) }));
+    const por = g => items.filter(x => ESTADOS[x.e].grupo === g);
+    const clave = x => `${x.c.fecha} ${x.c.hora || ""}`;
+    const asc = (a, b) => clave(a).localeCompare(clave(b));
+    const desc = (a, b) => asc(b, a);
+    const prox = por("proxima").sort(asc), real = por("realizada").sort(desc), canc = por("cancelada").sort(desc);
+    const secciones = {
+      todas: [["Próximas citas", prox], ["Historial", [...real, ...canc].sort(desc)]],
+      proximas: [["", prox]], realizadas: [["", real]], canceladas: [["", canc]]
+    }[filtroActual];
+
+    const nodos = [];
+    secciones.forEach(([titulo, arr]) => {
+      if (!arr.length) return;
+      if (titulo) nodos.push(el("h3", { className: "mc-seccion" }, titulo));
+      nodos.push(el("div", { className: "cards" }, ...arr.map(x => tarjeta(x.c, x.e))));
+    });
+    if (!nodos.length) {
+      const v = el("div", { className: "vacio" }, el("p", {}, "No hay citas en esta categoría."));
+      if (filtroActual === "proximas") {
+        const b = el("button", { className: "btn", type: "button" }, "Pedir una cita");
+        b.addEventListener("click", () => activarTab("tab-cita", { foco: true }));
+        v.append(b);
+      }
+      nodos.push(v);
+    }
+    lista.replaceChildren(...nodos);
+  }
+
+  function falloConsulta(msg) {
+    mcRes.hidden = true; consulta.hidden = false;
+    mcResumen.textContent = msg; mcResumen.hidden = false; mcResumen.focus();
+  }
+
+  function demoCitas() {
+    const d = n => { const x = new Date(); x.setDate(x.getDate() + n); return iso(x); };
+    return { ok: true, dueno: "Carolina Díaz", citas: [
+      { radicado: "PAT-0042", mascota: "Luna", especie: "perro", fecha: d(3), hora: "09:30", motivo: "Vacunación", estado: "confirmada", procedimientos: [] },
+      { radicado: "PAT-0045", mascota: "Michi", especie: "gato", fecha: d(10), hora: "15:00", motivo: "Control o seguimiento", estado: "pendiente", procedimientos: [] },
+      { radicado: "PAT-0031", mascota: "Luna", especie: "perro", fecha: d(-20), hora: "10:00", motivo: "Vacunación", estado: "completada", procedimientos: ["Vacuna múltiple (dosis 2)", "Desparasitación"] },
+      { radicado: "PAT-0024", mascota: "Michi", especie: "gato", fecha: d(-45), hora: "11:30", motivo: "Consulta general", estado: "completada", procedimientos: [] },
+      { radicado: "PAT-0027", mascota: "Luna", especie: "perro", fecha: d(-30), hora: "08:30", motivo: "Consulta general", estado: "cancelada", procedimientos: [] },
+      { radicado: "PAT-0019", mascota: "Luna", especie: "perro", fecha: d(-60), hora: "16:00", motivo: "Vacunación", estado: "no_asistio", procedimientos: [] }
+    ] };
+  }
+
+  async function consultar(datos, { auto = false } = {}) {
+    mcResumen.hidden = true;
+    const btn = $("#btnConsultar");
+    if (auto) {
+      consulta.hidden = true; mcRes.hidden = false;
+      $("#mc-saludo").textContent = "Buscando tus citas…";
+      $("#mc-stats").replaceChildren(); $("#mc-filtros").replaceChildren();
+      $("#mc-lista").replaceChildren(el("div", { className: "skel" }), el("div", { className: "skel" }));
+    } else {
+      btn.disabled = true; btn.textContent = "Buscando tus citas…";
+    }
+    try {
+      let data;
+      if (CONFIG.DEMO_MIS_CITAS) {
+        await new Promise(r => setTimeout(r, 600));
+        data = demoCitas();
+      } else {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 15000);
+        const body = new URLSearchParams({ documento: datos.documento, telefono: datos.telefono });
+        const res = await fetch(`${CONFIG.WEBHOOK_BASE}/mis-citas`, { method: "POST", body, signal: ctrl.signal });
+        clearTimeout(t);
+        try { data = await res.json(); } catch (_) { data = {}; }
+      }
+      if (!data || !data.ok || !Array.isArray(data.citas)) {
+        return falloConsulta((data && data.mensaje) || `No pudimos consultar tus citas. Inténtalo de nuevo o llama al ${CONFIG.TEL_CLINICA}.`);
+      }
+      if (!data.citas.length) {
+        return falloConsulta("No encontramos citas con esos datos. Revisa que el documento y el celular sean los mismos que usaste al pedir la cita.");
+      }
+      contacto = datos; citasCache = data.citas; filtroActual = "todas";
+      const nombre = String(data.dueno || "").trim().split(/\s+/)[0];
+      $("#mc-saludo").textContent = nombre ? `Hola, ${nombre}` : "Tus citas";
+      consulta.hidden = true; mcRes.hidden = false;
+      pintarFiltrosYStats(); pintarMisCitas();
+    } catch (e) {
+      falloConsulta(e.name === "AbortError"
+        ? "La clínica tardó demasiado en responder. Inténtalo de nuevo."
+        : `No pudimos conectar con la clínica. Revisa tu conexión o llama al ${CONFIG.TEL_CLINICA}.`);
+    } finally {
+      btn.disabled = false; btn.textContent = "Ver mis citas";
+    }
+  }
+
+  consulta.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const doc = mcDoc.value.replace(/[.\s]/g, ""), tel = mcTel.value.replace(/[\s-]/g, "");
+    const eDoc = /^\d{5,12}$/.test(doc) ? "" : "Usa entre 5 y 12 números, sin letras.";
+    const eTel = /^3\d{9}$/.test(tel) ? "" : "El celular tiene 10 dígitos y empieza por 3. Ejemplo: 3001234567.";
+    $("#err-mc-documento").textContent = eDoc; $("#err-mc-telefono").textContent = eTel;
+    const marca = (inp, malo) => malo ? inp.setAttribute("aria-invalid", "true") : inp.removeAttribute("aria-invalid");
+    marca(mcDoc, eDoc); marca(mcTel, eTel);
+    if (eDoc) return mcDoc.focus();
+    if (eTel) return mcTel.focus();
+    consultar({ documento: doc, telefono: tel });
+  });
+  $("#mc-actualizar").addEventListener("click", () => contacto && consultar(contacto, { auto: true }));
+  $("#mc-cambiar").addEventListener("click", () => {
+    mcRes.hidden = true; consulta.hidden = false; $("#tabBadge").hidden = true; mcDoc.focus();
+  });
+
+  // Enlace directo: index.html#mis-citas abre la pestaña
+  if (location.hash === "#mis-citas") activarTab("tab-citas", { hash: false });
 
 })();
 </script>

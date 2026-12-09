@@ -2,7 +2,7 @@
 // La URL de n8n vive en la variable de entorno N8N_WEBHOOK_BASE (ej: https://xxxx.trycloudflare.com/webhook),
 // así no queda escrita en el HTML ni en el repositorio.
 
-const RUTAS = { "cita-veterinaria": "POST", "disponibilidad": "GET" };
+const RUTAS = { "cita-veterinaria": "POST", "disponibilidad": "GET", "mis-citas": "POST" };
 
 const json = (statusCode, obj) => ({
   statusCode,
